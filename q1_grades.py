@@ -7,7 +7,43 @@ import numpy as np
 from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QSpinBox,
                                QTableWidget, QTableWidgetItem, QFileDialog,
                                QVBoxLayout, QHBoxLayout)
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
+from matplotlib.figure import Figure
 from About import AboutWindow
+
+
+class HistogramWindow(QWidget):
+
+    def __init__(self, main_window=None):
+        super().__init__()
+        self.main_window = main_window
+        self.initUI()
+
+    def initUI(self):
+        self.setWindowTitle("Grades Distribution")
+        self.setGeometry(640, 100, 560, 420)
+
+        self.figure = Figure()
+        self.canvas = FigureCanvasQTAgg(self.figure)
+        self.ax = self.figure.add_subplot(1, 1, 1)
+
+        layout = QVBoxLayout()
+        layout.addWidget(self.canvas)
+        self.setLayout(layout)
+
+    def update_histogram(self, original_grades, corrected_grades):
+        self.ax.clear()
+
+        grade_bins = range(0, 105, 5)
+        self.ax.hist(original_grades, bins=grade_bins, alpha=0.6, label='Original', edgecolor='black')
+        self.ax.hist(corrected_grades, bins=grade_bins, alpha=0.6, label='Corrected', edgecolor='black')
+        self.ax.set_title('Grades Distribution')
+        self.ax.set_xlabel('Grades')
+        self.ax.set_ylabel('Number of students')
+        self.ax.legend()
+
+        self.figure.tight_layout()
+        self.canvas.draw()
 
 
 class GradesWindow(QWidget):
@@ -19,6 +55,7 @@ class GradesWindow(QWidget):
         self.corrected_grades = []
         self.selected_file = ''
         self.about_window = AboutWindow()
+        self.histogram_window = HistogramWindow(self)
         self.initUI()
 
     def initUI(self):
@@ -52,6 +89,9 @@ class GradesWindow(QWidget):
         self.update_button = QPushButton("File Update")
         self.update_button.clicked.connect(self.update_file_clicked)
 
+        self.histogram_button = QPushButton("Show Histogram")
+        self.histogram_button.clicked.connect(self.histogram_clicked)
+
         self.about_button = QPushButton("About")
         self.about_button.setObjectName("aboutButton")
         self.about_button.clicked.connect(self.about_clicked)
@@ -67,6 +107,7 @@ class GradesWindow(QWidget):
 
         bottom_layout = QHBoxLayout()
         bottom_layout.addWidget(self.update_button)
+        bottom_layout.addWidget(self.histogram_button)
         bottom_layout.addStretch()
         bottom_layout.addWidget(self.about_button)
 
@@ -102,6 +143,7 @@ class GradesWindow(QWidget):
             self.table.setItem(row, 1, QTableWidgetItem(str(self.original_grades[row])))
             self.table.setItem(row, 2, QTableWidgetItem(str(self.corrected_grades[row])))
         self.update_stats()
+        self.histogram_window.update_histogram(self.original_grades, self.corrected_grades)
 
     def update_stats(self):
         if len(self.original_grades) == 0:
@@ -149,11 +191,15 @@ class GradesWindow(QWidget):
         else:
             subprocess.call(["xdg-open", path])
 
+    def histogram_clicked(self):
+        self.histogram_window.show()
+
     def about_clicked(self):
         self.about_window.show()
 
     def closeEvent(self, event):
         self.about_window.close()
+        self.histogram_window.close()
 
 
 if __name__ == "__main__":
