@@ -2,6 +2,8 @@ import os
 import sys
 import subprocess
 
+import numpy as np
+
 from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QSpinBox,
                                QTableWidget, QTableWidgetItem, QFileDialog,
                                QVBoxLayout, QHBoxLayout)
@@ -39,6 +41,9 @@ class GradesWindow(QWidget):
         self.table.setColumnWidth(0, 160)
         self.table.setColumnWidth(1, 150)
 
+        self.stats_label = QLabel("Load a file to see the statistics")
+        self.stats_label.setObjectName("statsLabel")
+
         self.bonus_label = QLabel("Correction points (press Enter):")
         self.bonus_input = QSpinBox()
         self.bonus_input.setRange(0, 100)
@@ -69,6 +74,7 @@ class GradesWindow(QWidget):
         main_layout.addWidget(self.title)
         main_layout.addLayout(top_layout)
         main_layout.addWidget(self.table)
+        main_layout.addWidget(self.stats_label)
         main_layout.addLayout(bonus_layout)
         main_layout.addLayout(bottom_layout)
         self.setLayout(main_layout)
@@ -95,6 +101,23 @@ class GradesWindow(QWidget):
             self.table.setItem(row, 0, QTableWidgetItem(str(self.student_ids[row])))
             self.table.setItem(row, 1, QTableWidgetItem(str(self.original_grades[row])))
             self.table.setItem(row, 2, QTableWidgetItem(str(self.corrected_grades[row])))
+        self.update_stats()
+
+    def update_stats(self):
+        if len(self.original_grades) == 0:
+            return
+
+        original_mean = np.mean(self.original_grades)
+        original_median = np.median(self.original_grades)
+        original_std = np.std(self.original_grades)
+
+        corrected_mean = np.mean(self.corrected_grades)
+        corrected_median = np.median(self.corrected_grades)
+        corrected_std = np.std(self.corrected_grades)
+
+        self.stats_label.setText(
+            f"Original:   mean {original_mean:.1f} | median {original_median:.1f} | std {original_std:.1f}\n"
+            f"Corrected: mean {corrected_mean:.1f} | median {corrected_median:.1f} | std {corrected_std:.1f}")
 
     def bonus_entered(self):
         bonus = self.bonus_input.value()
