@@ -23,13 +23,13 @@ class AboutWindow(QWidget):
         else:
             self.image_label.setPixmap(pixmap)
 
-        title_label = QLabel("Bank Accounts Manager", self.image_label)
+        title_label = QLabel("Files and Graphs Exercise", self.image_label)
         title_label.setGeometry(0, 0, 480, 60)
         title_label.setStyleSheet("color: white; font-size: 24px; font-weight: bold; background-color: #15233F;")
         title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         info_panel = QLabel(self.image_label)
-        info_panel.setGeometry(0, 370, 480, 110)
+        info_panel.setGeometry(0, 345, 480, 135)
         info_panel.setStyleSheet("background-color: #0E1A30;")
 
         name_label = QLabel("Matan Chacham", info_panel)
@@ -47,3 +47,9 @@ class AboutWindow(QWidget):
         self.linkedin_label.setStyleSheet("font-size: 14px; background-color: #0E1A30;")
         self.linkedin_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.linkedin_label.setOpenExternalLinks(True)
+
+        self.github_label = QLabel('<a href="https://github.com/matanchacham/exe4-files-and-graphs" style="color: #FFD54F;">GitHub repository</a>', info_panel)
+        self.github_label.setGeometry(0, 98, 480, 25)
+        self.github_label.setStyleSheet("font-size: 14px; background-color: #0E1A30;")
+        self.github_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.github_label.setOpenExternalLinks(True)

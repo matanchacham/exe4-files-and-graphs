@@ -1,0 +1,72 @@
+QWidget {
+    background-color: #f1f5f9;
+    color: #c7b837;
+    font-size: 14px;
+}
+
+QLabel#title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1d4ed8;
+    padding: 4px 0;
+}
+
+QLabel#fileLabel {
+    color: #64748b;
+    font-style: italic;
+}
+
+QPushButton {
+    background-color: #ea3903;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+}
+
+QPushButton:hover {
+    background-color: #fa79e0;
+}
+
+QPushButton:pressed {
+    background-color: #9a0e77;
+}
+
+QPushButton#aboutButton {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+QPushButton#aboutButton:hover {
+    background-color: #cbd5e1;
+}
+
+QSpinBox {
+    background-color: white;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 2px 6px;
+    min-width: 70px;
+    min-height: 26px;
+}
+
+QSpinBox::up-button, QSpinBox::down-button {
+    width: 18px;
+    background-color: #e2e8f0;
+    border: none;
+}
+
+QTableWidget {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    gridline-color: #e2e8f0;
+}
+
+QHeaderView::section {
+    background-color: #f96aaf;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 6px;
+}
